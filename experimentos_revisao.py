@@ -25,10 +25,10 @@ linhas = []
 def guarda(exp, x, r):
     r = np.array(r)                     # (rep, 3): bruta, KDE, passa-banda
     b, k, p = (resumo(r[:, i]) for i in range(3))
-    d = resumo(r[:, 2] - r[:, 1])       # diferença pareada passa-banda − KDE
+    d = resumo(r[:, 2] - r[:, 1])       # diferença pareada passa-banda - KDE
     linhas.append([exp, x, *b[:2], *k[:2], *p[:2], *d])
     print(f'{exp:10s} {x:>6}  bruta {b[0]:6.1%}  KDE {k[0]:6.1%}±{k[1]:4.1%}  PB {p[0]:6.1%}±{p[1]:4.1%}'
-          f'  PB−KDE {d[0]:+6.1%} [IC95 {d[2]:+.1%}; {d[3]:+.1%}]')
+          f'  PB-KDE {d[0]:+6.1%} [IC95 {d[2]:+.1%}; {d[3]:+.1%}]')
 
 # ---------- (1) varredura de λ2, caso base e tendência dobrada ----------
 for ft in (1.0, 2.0):
