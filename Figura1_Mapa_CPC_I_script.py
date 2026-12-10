@@ -100,14 +100,14 @@ halo = [pe.withStroke(linewidth=1.2, foreground='white')]
 NUDGE = {'Reduto': (0.0004, 0.0003), 'Campina': (-0.0015, 0.0), 'Cidade Velha': (-0.0012, 0.0006),
          'Batista Campos': (-0.0012, -0.0006), 'Cremação': (0.0022, 0.0008), 'Barreiro': (-0.0025, 0.0),
          'Sacramenta': (0.0025, -0.0008), 'Castanheira': (-0.0012, -0.0012),
-         'Montese (Terra Firme)': (0.0, 0.0), 'Curió-Utinga': (0.004, 0.004), 'Universitário': (0.003, -0.004)}
+         'Montese (Terra Firme)': (0.0, 0.0), 'Canudos': (0.0008, -0.0004), 'São Brás': (-0.0006, 0.0), 'Curió-Utinga': (0.004, 0.004), 'Universitário': (0.003, -0.004)}
 for nm, g in cpc_named:
     p = g.representative_point() if nm not in ('Curió-Utinga', 'Universitário') else g.centroid
     dx, dy = NUDGE.get(nm, (0, 0))
     label = 'Terra Firme' if nm.startswith('Montese') else nm
     small = g.area < 1.2e-4
-    ax.text(p.x + dx, p.y + dy, label.replace(' ', '\n') if len(label) > 9 and not small else label,
-            fontsize=3.6 if small else 4.3, ha='center', va='center', color='#3A2C0C',
+    ax.text(p.x + dx, p.y + dy, label.replace(' ', '\n') if (len(label) > 9 and not small) or label in ('Cidade Velha', 'Batista Campos', 'São Brás') else label,
+            fontsize=4.6 if small else 5.4, ha='center', va='center', color='#3A2C0C',
             path_effects=halo, zorder=7, linespacing=0.9)
 
 # rótulos de contexto
@@ -120,9 +120,9 @@ lab(-48.428, -1.360, 'BELÉM', fontsize=6, color='#4D4D4D', ha='center', weight=
 
 ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1); ax.set_aspect(asp)
 xt = [-(48 + m / 60) for m in (32, 30, 28, 26, 24, 22)]; yt = [-(1 + m / 60) for m in (29, 27, 25, 23, 21)]
-ax.set_xticks(xt); ax.set_xticklabels([dms(v, False) for v in xt], fontsize=5)
-ax.set_yticks(yt); ax.set_yticklabels([dms(v, True) for v in yt], fontsize=5.5, rotation=90, va='center')
-ax.set_yticklabels([dms(v, True) for v in yt], fontsize=5)
+ax.set_xticks(xt); ax.set_xticklabels([dms(v, False) for v in xt], fontsize=6)
+ax.set_yticks(yt); ax.set_yticklabels([dms(v, True) for v in yt], fontsize=6, rotation=90, va='center')
+ax.set_yticklabels([dms(v, True) for v in yt], fontsize=6)
 ax.tick_params(top=True, right=True, labeltop=True, labelright=True, length=2.5, width=0.5, direction='in', pad=2)
 for lbl in ax.get_yticklabels(which='both'):
     lbl.set_rotation(90)
@@ -137,8 +137,8 @@ for i in range(4):
     ax.add_patch(Rectangle((sx + i * seg, sy), seg, 0.0012, facecolor='black' if i % 2 == 0 else 'white',
                            edgecolor='black', lw=0.4, zorder=9))
 for i in (0, 2, 4):
-    ax.text(sx + i * seg, sy + 0.0022, str(i), fontsize=4.8, ha='center', zorder=9, path_effects=halo)
-ax.text(sx + 4 * seg + 0.0015, sy + 0.0005, 'km', fontsize=4.8, va='center', zorder=9, path_effects=halo)
+    ax.text(sx + i * seg, sy + 0.0022, str(i), fontsize=5.8, ha='center', zorder=9, path_effects=halo)
+ax.text(sx + 4 * seg + 0.0015, sy + 0.0005, 'km', fontsize=5.8, va='center', zorder=9, path_effects=halo)
 nx, ny = -48.377, -1.477
 ax.add_patch(MPoly([(nx, ny + 0.011), (nx - 0.0035, ny), (nx, ny + 0.003)], closed=True, facecolor='black', edgecolor='black', lw=0.4, zorder=9))
 ax.add_patch(MPoly([(nx, ny + 0.011), (nx + 0.0035, ny), (nx, ny + 0.003)], closed=True, facecolor='white', edgecolor='black', lw=0.4, zorder=9))
@@ -149,7 +149,7 @@ def inset(rect, title):
     a = fig.add_axes(rect); a.set_xticks([]); a.set_yticks([])
     for s in a.spines.values():
         s.set_linewidth(0.6)
-    a.set_title(title, fontsize=5.5, pad=2)
+    a.set_title(title, fontsize=6.5, pad=2)
     return a
 
 a1 = inset([0.735, 0.655, 0.245, 0.28], 'Brasil')
@@ -167,10 +167,10 @@ pa = [g for r, g in ufs if r['SIGLA_UF'] == 'PA'][0].simplify(0.01)
 draw(a2, pa, facecolor='none', edgecolor='#4D4D4D', lw=0.5)
 a2.set_xlim(-59.2, -45.8); a2.set_ylim(-10.0, 2.8); a2.set_aspect('equal')
 bx, by = bel_mun.centroid.x, bel_mun.centroid.y
-a2.annotate('Belém', (bx, by), xytext=(bx - 4.2, by + 1.3), fontsize=5, arrowprops=dict(arrowstyle='-', lw=0.4))
+a2.annotate('Belém', (bx, by), xytext=(bx - 4.2, by + 1.3), fontsize=6, arrowprops=dict(arrowstyle='-', lw=0.4))
 
 # ---- legenda e créditos ----
-lg = fig.add_axes([0.735, 0.16, 0.245, 0.13]); lg.axis('off')
+lg = fig.add_axes([0.735, 0.175, 0.245, 0.13]); lg.axis('off')
 handles = [
     MPoly([[0, 0]], facecolor=C_CPC, edgecolor=C_CPC_EDGE, lw=1.0, label='Área do CPC I (bairros)'),
     MPoly([[0, 0]], facecolor=C_BEL, edgecolor='#B5B5B5', lw=0.4, label='Demais bairros de Belém'),
@@ -178,10 +178,10 @@ handles = [
     MPoly([[0, 0]], facecolor=C_WATER, edgecolor='none', label='Corpos d’água'),
     Line2D([], [], color='#4D4D4D', lw=0.7, ls=(0, (4, 2)), label='Limite municipal de Belém'),
 ]
-lg.legend(handles=handles, loc='upper left', fontsize=5, frameon=False, title='Legenda', title_fontsize=5.8,
-          handlelength=1.6, handleheight=1.0, borderaxespad=0, labelspacing=0.5, alignment='left')
-fig.text(0.735, 0.035, 'Sistema de Referência Geográfica:\nSIRGAS 2000\nBase: IBGE (2022; 2024)\nÁrea do CPC I: PMPA (2026)',
-        fontsize=4.6, va='bottom', linespacing=1.25)
+lg.legend(handles=handles, loc='upper left', fontsize=6, frameon=False, title='Legenda', title_fontsize=6.8,
+          handlelength=1.6, handleheight=1.0, borderaxespad=0, labelspacing=0.3, alignment='left')
+fig.text(0.735, 0.02, 'Sistema de Referência Geográfica:\nSIRGAS 2000\nBase: IBGE (2022; 2024)\nÁrea do CPC I: PMPA (2026)',
+        fontsize=5.6, va='bottom', linespacing=1.15)
 lg.set_ylim(0, 1)
 
 for OUT in OUTS:

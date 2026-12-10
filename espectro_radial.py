@@ -52,27 +52,27 @@ for e in ESCALAS:
 
 # ---------------- figura ----------------
 plt.rcParams['font.family'] = 'Times New Roman'
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.5, 3.0), dpi=300, constrained_layout=True)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.3, 2.9), dpi=300, constrained_layout=True)
 mu, dp = base.mean(0), base.std(0)
 a1.fill_between(KC, mu - dp, mu + dp, color='#257de0', alpha=0.2, lw=0)
-a1.plot(KC, mu, color='#257de0', lw=1.5, label='Simulações (média ± dp)')
-a1.axhline(1, color='#191919', lw=1, ls='--', label='Patamar do ruído (N)')
+a1.plot(KC, mu, color='#257de0', lw=1.5, label='Simulações\n(média ± dp)')
+a1.axhline(1, color='#191919', lw=1, ls='--', label='Patamar do\nruído (N)')
 a1.axhline(2, color='#999999', lw=0.8, ls=':', label='2 × patamar')
 for l, txt in [(LREG, '6 km'), (0.6, '0,6 km')]:
     a1.axvline(1 / l, color='#f47230', lw=0.8)
-    a1.text(1 / l * 1.08, 20, txt, fontsize=6, color='#f47230')
+    a1.text(1 / l * 1.08, 20, txt, fontsize=7.5, color='#f47230')
 a1.set_xscale('log'); a1.set_yscale('log'); a1.set_xlim(0.1, 10)
-a1.set_xlabel('|k| (ciclos/km)', fontsize=7); a1.set_ylabel('Potência média por anel / N', fontsize=7)
-a1.set_title('(a)', fontsize=8, loc='left'); a1.legend(fontsize=6, frameon=False, loc='upper right')
+a1.set_xlabel('|k| (ciclos/km)', fontsize=8.5); a1.set_ylabel('Potência média por anel / N', fontsize=8.5)
+a1.set_title('(a)', fontsize=9, loc='left'); a1.legend(fontsize=7.5, frameon=False, loc='upper right', bbox_to_anchor=(1.03, 1.0), handlelength=1.4, labelspacing=0.6)
 ns, ms, ss = map(np.array, zip(*ruido))
 a2.errorbar(ns, ms, ss, color='#00b894', marker='o', ms=4, lw=1.5, capsize=2)
-a2.axhline(0.6, color='#f47230', lw=0.8); a2.text(ns[0], 0.62, 'corte fixo de 0,6 km', fontsize=6, color='#f47230')
+a2.axhline(0.6, color='#f47230', lw=0.8); a2.text(ns[-1], 0.615, 'corte fixo de 0,6 km', fontsize=7.5, color='#f47230', ha='right', va='bottom')
 a2.set_xscale('log')
-a2.set_xlabel('Total esperado de ocorrências', fontsize=7); a2.set_ylabel('Corte pelo espectro, λ₁ (km)', fontsize=7)
-a2.set_title('(b)', fontsize=8, loc='left')
+a2.set_xlabel('Total esperado de ocorrências', fontsize=8.5); a2.set_ylabel('Corte pelo espectro, λ₁ (km)', fontsize=8.5)
+a2.set_title('(b)', fontsize=9, loc='left')
 a2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f'{v:.1f}'.replace('.', ',')))
 for ax in (a1, a2):
-    ax.grid(color='#e5e5e5', lw=0.5); ax.tick_params(labelsize=6, colors='#666666')
+    ax.grid(color='#e5e5e5', lw=0.5); ax.tick_params(labelsize=7.5, colors='#666666')
     for s in ('top', 'right'):
         ax.spines[s].set_visible(False)
 fig.savefig('Figura3_Espectro_Radial.png'); fig.savefig('Figura3_Espectro_Radial.svg')
