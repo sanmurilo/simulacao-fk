@@ -1,0 +1,23 @@
+# Lista de permissão: só o que está abaixo vai para o repositório (o artigo, as referências e rascunhos ficam fora).
+*
+!.gitignore
+!README.md
+!LICENSE
+!requirements.txt
+!simulacao_fk_crime.py
+!espectro_radial.py
+!varredura_fk.py
+!fluxograma.py
+!Figura1_Mapa_CPC_I_script.py
+!preparar_terra_agua.py
+!terra_agua.pkl
+!varredura_fk.csv
+!dados/
+!dados/cpc1/
+!dados/cpc1/**
+!dados/bairros/
+!dados/bairros/**
+!dados/mun/
+!dados/mun/**
+!dados/uf/
+!dados/uf/**
