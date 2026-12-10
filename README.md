@@ -17,6 +17,7 @@ pip install -r requirements.txt
 python simulacao_fk_crime.py      # Figura 3 do artigo (caso base, semente 42)
 python espectro_radial.py         # Figura 4 (espectro radial e corte em função do volume de dados)
 python varredura_fk.py            # Figura 5 e varredura_fk.csv (4 experimentos, 20 simulações cada)
+python experimentos_revisao.py    # Tabela 2 e Seção 5.5: corte regional λ2 e manchas em posições sorteadas
 python fluxograma.py              # Figura 1 (fluxograma do método)
 python Figura1_Mapa_CPC_I_script.py   # Figura 2 (mapa da área de estudo)
 ```
@@ -31,6 +32,7 @@ python Figura1_Mapa_CPC_I_script.py   # Figura 2 (mapa da área de estudo)
 - Métrica de acerto: selecionam-se as *n* células de maior valor, com *n* igual ao número de células de hotspot verdadeiro;
   empates são desfeitos por uma ordem aleatória fixa das células (semente 0).
 - `varredura_fk.csv` traz os resultados usados no artigo, para conferência.
+- `experimentos_revisao.csv` traz os resultados da Seção 5.5 e as diferenças pareadas (passa-banda − KDE) com IC de 95%; as manchas sorteadas usam as sementes 1000 a 1049.
 
 ## Arquivos
 
@@ -39,6 +41,7 @@ python Figura1_Mapa_CPC_I_script.py   # Figura 2 (mapa da área de estudo)
 | `simulacao_fk_crime.py` | grade, intensidade simulada, FFT, filtros, métrica de acerto e PAI |
 | `espectro_radial.py` | espectro de potência médio por anel e patamar do ruído |
 | `varredura_fk.py` | experimentos de ruído, tamanho das manchas, largura de banda e tendência regional |
+| `experimentos_revisao.py` | sensibilidade ao corte regional λ2 e à disposição das manchas |
 | `fluxograma.py` | fluxograma do método |
 | `Figura1_Mapa_CPC_I_script.py` | mapa de localização |
 | `preparar_terra_agua.py` | gera `terra_agua.pkl` (usado só no mapa) a partir dos setores censitários; não é preciso rodar |

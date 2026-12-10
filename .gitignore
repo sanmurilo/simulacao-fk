@@ -12,6 +12,8 @@
 !preparar_terra_agua.py
 !terra_agua.pkl
 !varredura_fk.csv
+!experimentos_revisao.py
+!experimentos_revisao.csv
 !dados/
 !dados/cpc1/
 !dados/cpc1/**
